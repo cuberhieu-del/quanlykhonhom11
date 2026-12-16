@@ -13,7 +13,11 @@ public:
     {
         return topnode == nullptr;
     }
+
+
     int size() { return count; }
+
+
     void push(const string &plt)
     {
         if (plt.empty())
@@ -21,6 +25,8 @@ public:
         topnode = new palletnode{plt, topnode};
         count++;
     }
+
+
     string pop()
     {
         if (empty())
@@ -32,6 +38,8 @@ public:
         count--;
         return val;
     }
+
+    
     void hienthitop(int k)
     {
         cout << "\n-- top" << k << "pallet tren cung (tong:" << count << ")---\n";
