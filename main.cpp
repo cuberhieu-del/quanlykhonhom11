@@ -67,7 +67,7 @@ void inMatHang(const mathang *mh)
          << "\nTen hang: " << mh->tenhang << "\nTong ton kho: " << mh->tongtonkho << "\n";
 }
 
-// Mang con tro chi lam bo dem cho Quick Sort va Binary Search cua nhom.
+// Mang con tro chi lam bo dem cho Merge Sort va Binary Search cua nhom.
 vector<mathang *> layDanhSach(quanlykho &kho)
 {
     vector<mathang *> a(64);
@@ -86,7 +86,7 @@ vector<mathang *> layDanhSach(quanlykho &kho)
 }
 
 // Kiem tra CSV truoc khi goi ham docfildecsv co san.
-// Chi nhan NHAP/XUAT; DIEU_CHUYEN chua co logic ton kho tung kho.
+// Chi nhan NHAP/XUAT/DIEU_CHUYEN.
 bool kiemTraCSV(const string &path)
 {
     ifstream f(path);
@@ -114,7 +114,7 @@ bool kiemTraCSV(const string &path)
         if (ok)
         {
             ok = !c[0].empty() && !c[1].empty() &&
-                 (c[2] == "NHAP" || c[2] == "XUAT") &&
+                 (c[2] == "NHAP" || c[2] == "XUAT" || c[2] == "DIEU_CHUYEN") &&
                  docSo(c[3], sl) && sl > 0 && docSo(c[4], hsd) && hsd >= 0 &&
                  docSo(c[7], tang) && tang >= 0 && tang <= 4 &&
                  docSo(c[5], day) && day >= 0 && day <= 9 &&
@@ -125,7 +125,7 @@ bool kiemTraCSV(const string &path)
         if (!ok || line.find('"') != string::npos)
         {
             cout << "CSV khong hop le tai dong " << dong
-                 << ". Chi ho tro 11 cot, NHAP/XUAT, khong co dau ngoac kep.\n";
+                 << ". Chi ho tro 11 cot, NHAP/XUAT/DIEU_CHUYEN, khong co dau ngoac kep.\n";
             return false;
         }
     }
@@ -142,7 +142,7 @@ void inMenu()
          << "  3. Xem ton kho theo nhom hang\n"
          << "  4. Tim mat hang theo loai va ten\n"
          << "  5. Tim mat hang theo ma (Hash Table)\n"
-         << "  6. Sap xep danh sach theo ma (Quick Sort)\n"
+         << "  6. Sap xep danh sach theo ma (Merge Sort)\n"
          << "  7. Tim ma hang (Binary Search)\n"
          << "  8. Xep pallet len chong (Push)\n"
          << "  9. Lay pallet tren cung (Pop - LIFO)\n"
@@ -171,7 +171,7 @@ void huongDan()
          << "- Ton kho la tong cua ca 4 kho, chua tach theo tung kho.\n"
          << "- Muc 15 chi mo phong hoan tac so luong, chua khoi phuc dung lo/vi tri/pallet.\n"
          << "- Muc 16 chi tim lo trinh, khong thay doi ton kho.\n"
-         << "- Muc 17 doc CSV 11 cot, chi NHAP/XUAT; doc lai file se lap giao dich.\n"
+         << "- Muc 17 doc CSV 11 cot, chi NHAP/XUAT/DIEU_CHUYEN; doc lai file se lap giao dich.\n"
          << "- Du lieu luu trong RAM, se mat khi thoat.\n";
 }
 
@@ -310,7 +310,7 @@ int main()
             case 17:
             {
                 cout << "CSV 11 cot: loaihang,tenhang,loaigd,soluong,hsd,day,ke,tang,khonguon,khodich,mapallet\n"
-                     << "Chi ho tro NHAP/XUAT. Moi lan nap se cong them giao dich.\n";
+                     << "Chi ho tro NHAP/XUAT/DIEU_CHUYEN. Moi lan nap se cong them giao dich.\n";
                 string file = nhapChuoi("Nhap duong dan CSV (Enter = dulieu_mau.csv): ", true);
                 if (file.empty())
                     file = "dulieu_mau.csv";
