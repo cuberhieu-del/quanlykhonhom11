@@ -7,14 +7,20 @@ private:
 
 public:
     undostack() : topnode(nullptr) {}
+
+    
     bool empty()
     {
         return topnode == nullptr;
     }
+
+
     void push(const giaodich &gd)
     {
         topnode = new undonode{gd, topnode};
     }
+
+
     bool pop(giaodich &outgd)
     {
         if (empty())
