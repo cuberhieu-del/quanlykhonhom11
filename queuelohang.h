@@ -12,6 +12,8 @@ public:
     {
         return frontnode == nullptr;
     }
+
+
     void enqueue(int sl, int hsd)
     {
         lohang *node = new lohang{sl, hsd, nullptr};
@@ -25,6 +27,8 @@ public:
             rearnode = node;
         }
     }
+
+
     int dequeuefifo(int soluongcanxuat)
     {
         int daxuat = 0;
@@ -49,6 +53,33 @@ public:
         }
         return daxuat;
     }
+
+
+    int dequeueback(int soluongcanxoa)
+    {
+        int daxoa = 0;
+
+        while (!empty() && soluongcanxoa > 0)
+        {
+            if (rearnode->soluong <= soluongcanxoa)
+            {
+                int sl = popback();
+
+                daxoa += sl;
+                soluongcanxoa -= sl;
+            }
+            else
+            {
+                rearnode->soluong -= soluongcanxoa;
+                daxoa += soluongcanxoa;
+                soluongcanxoa = 0;
+            }
+        }
+
+        return daxoa;
+    }
+
+
     int demsaphethan(int nguongngay)
     {
         int tong = 0;
@@ -62,5 +93,49 @@ public:
             cur = cur->next;
         }
         return tong;
+    }
+
+
+    int popback()
+    {
+        if (empty())
+            return 0;
+
+        int sl = rearnode->soluong;
+
+        if (frontnode == rearnode)
+        {
+            delete frontnode;
+            frontnode = rearnode = nullptr;
+            return sl;
+        }
+
+        lohang *cur = frontnode;
+
+        while (cur->next != rearnode)
+        {
+            cur = cur->next;
+        }
+
+        delete rearnode;
+        rearnode = cur;
+        rearnode->next = nullptr;
+
+        return sl;
+    }
+
+
+    void pushfront(int sl, int hsd)
+    {
+        lohang *node = new lohang{sl, hsd, frontnode};
+
+        if (empty())
+        {
+            frontnode = rearnode = node;
+        }
+        else
+        {
+            frontnode = node;
+        }
     }
 };
