@@ -12,6 +12,8 @@ public:
     mathang *next;
     mathang(string ma, string loai, string ten) : mahang(ma), loaihang(loai), tenhang(ten), tongtonkho(0), next(nullptr) {}
 };
+
+
 class nhomloaihang
 {
 public:
