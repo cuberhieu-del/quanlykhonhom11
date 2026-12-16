@@ -4,17 +4,20 @@
 #include <sstream>
 #include <string>
 using namespace std;
+
 struct lohang
 {
     int soluong;
     int hansudung;
     lohang *next;
 };
+
 struct palletnode
 {
     string mapallet;
     palletnode *next;
 };
+
 struct giaodich
 {
     string mahang;
@@ -24,11 +27,13 @@ struct giaodich
     int soluong;
     int hansudung;
 };
+
 struct undonode
 {
     giaodich gd;
     undonode *next;
 };
+
 struct lichsunode
 {
     giaodich gd;
