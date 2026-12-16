@@ -16,13 +16,17 @@ private:
     static const int inf = 999999;
     string tencackho[sokho];
     int bandokho[sokho][sokho];
+
+
     string taotientoloaihang(const string &loaihang)
     {
         string pre = "";
         bool laykitutiep = true;
+
         for (size_t i = 0; i < loaihang.length(); i++)
         {
             char c = loaihang[i];
+
             if (c == '_' || c == ' ')
             {
                 laykitutiep = true;
@@ -31,12 +35,45 @@ private:
             {
                 if (c >= 'a' && c <= 'z')
                     c = c - 'a' + 'A';
+
                 pre += c;
                 laykitutiep = false;
             }
         }
-        return pre.empty() ? "XX" : pre;
+
+        if (pre.empty())
+            pre = "XX";
+
+        // Phan bo sung xu ly trung tien to
+        string tientogoc = pre;
+        int stt = 1;
+
+        while (trungtiento(pre))
+        {
+            pre = tientogoc + to_string(stt);
+            stt++;
+        }
+
+        return pre;
     }
+
+
+    bool trungtiento(const string &tiento)
+    {
+        nhomloaihang *cur = headloaihang;
+
+        while (cur != nullptr)
+        {
+            if (cur->tiento == tiento)
+                return true;
+
+            cur = cur->next;
+        }
+
+        return false;
+    }
+
+
     int hashtenhang(const string &tenhang)
     {
         unsigned int h = 0;
@@ -46,11 +83,15 @@ private:
         }
         return (int)h;
     }
+
+
     string dinhdangmahang(const string &tiento, int bucketidx, int stttrongbucket)
     {
         string bstr = (bucketidx < 10 ? "0" : "") + to_string(bucketidx);
         return tiento + "-" + bstr + "-" + to_string(stttrongbucket);
     }
+
+
     int laychisokho(const string &tenkho) const
     {
         for (int i = 0; i < sokho; i++)
@@ -60,6 +101,8 @@ private:
         }
         return -1;
     }
+
+
     void merge(mathang *arr[], int left, int mid, int right)
     {
         int n1 = mid - left + 1;
@@ -89,6 +132,8 @@ private:
         delete[] L;
         delete[] R;
     }
+
+
     void mergeSort(mathang *arr[], int left, int right)
     {
         if (left < right)
@@ -99,6 +144,7 @@ private:
             merge(arr, left, mid, right);
         }
     }
+
 
 public:
     quanlykho() : headloaihang(nullptr)
@@ -121,6 +167,8 @@ public:
             for (int j = 0; j < sokho; j++)
                 bandokho[i][j] = initgraph[i][j];
     }
+
+
     nhomloaihang *layhoactaonhomloai(const string &loaihang)
     {
         nhomloaihang *cur = headloaihang;
@@ -135,6 +183,8 @@ public:
         headloaihang = nhommoi;
         return nhommoi;
     }
+
+
     mathang *themhoaclaymathang(const string &loaihang, const string &tenhang)
     {
         nhomloaihang *nhom = layhoactaonhomloai(loaihang);
@@ -154,6 +204,8 @@ public:
         nhom->hashtable[bucket] = mh;
         return mh;
     }
+
+
     mathang *timmathang(const string &loaihang, const string &tenhang)
     {
         nhomloaihang *nhom = headloaihang;
@@ -175,6 +227,8 @@ public:
         }
         return nullptr;
     }
+
+
     mathang *timtheotiento(const string &tiento, const string &tenhang)
     {
         int bucket = hashtenhang(tenhang);
@@ -196,6 +250,8 @@ public:
         }
         return nullptr;
     }
+
+
     void
     docfildecsv(const string &filename)
     {
@@ -212,7 +268,10 @@ public:
         {
             if (line.empty())
                 continue;
-            stringstream ss(line);
+            if (!line.empty() && line.back() == '\r')
+                line.pop_back();
+
+            stringstream ss(line + ",");
             string cols[12];
             int colcount = 0;
             while (colcount < 12 && getline(ss, cols[colcount], ','))
@@ -259,6 +318,8 @@ public:
         }
         file.close();
     }
+
+
     void nhapkho(const string &loaihang, const string &tenhang, int soluong, int hsd, const string &tenkho, int day, int ke, int tang, const string &mapallet)
     {
         mathang *mh = themhoaclaymathang(loaihang, tenhang);
@@ -280,6 +341,8 @@ public:
         danhsachlichsu.pushback(gd);
         cout << "-> Nhap kho thanh cong: " << mh->mahang << " (" << tenhang << ") | SL: " << soluong << "\n";
     }
+
+
     bool xuatkho(const string &loaihang, const string &tenhang, int soluong)
     {
         mathang *mh = timmathang(loaihang, tenhang);
@@ -303,6 +366,8 @@ public:
         cout << "-> Xuat kho thanh cong: " << mh->mahang << " (" << tenhang << ") | Da xuat: " << thucXuat << "\n";
         return true;
     }
+
+
     mathang *timTheomaHangHash(const string &mahang) const
     {
         size_t gach1 = mahang.find('-');
@@ -334,11 +399,14 @@ public:
         }
         return nullptr;
     }
+
+
     void thempallet(const string &mapallet)
     {
         chongpallet.push(mapallet);
         cout << "-> Da xep them pallet [" << mapallet << "] len dinh chong.\n";
     }
+
 
     void layPalletTrenCung()
     {
@@ -351,19 +419,25 @@ public:
         cout << "-> Da lay pallet tren cung ra khoi chong: " << plt << "\n";
     }
 
+
     void xemchongpallet(int soluongtop = 10)
     {
         chongpallet.hienthitop(soluongtop);
     }
+
+
     void xemLichSuGanNhat(int k = 10)
     {
         danhsachlichsu.ingiaodichcuoi(k);
     }
 
+
     void xemToanBoLichSu()
     {
         danhsachlichsu.intoanbolichsu();
     }
+
+
     int dijkstra(const string &khonguon, const string &khodich, string &chuoilotrinh)
     {
         int src = laychisokho(khonguon);
@@ -417,6 +491,8 @@ public:
         }
         return dist[dest];
     }
+
+
     int laymangdasapxep(mathang *outa[], int maxcap)
     {
         int n = 0;
@@ -440,12 +516,14 @@ public:
         }
         return n;
     }
+
+
     int binarysearchtheoma(mathang *a[], int n, const string &macantim)
     {
         int l = 0, r = n - 1;
         while (l <= r)
         {
-            int m = l / 2 + r / 2;
+            int m = l + (r - l) / 2;
             if (a[m]->mahang == macantim)
                 return m;
             if (a[m]->mahang < macantim)
@@ -455,6 +533,8 @@ public:
         }
         return -1;
     }
+
+
     void kiemtracanhbao(int nguongtonthap = 100, int nguonhethanngay = 15)
     {
         cout << "\n=== CANH BAO TON KHO THAP VA SAP HET HAN===\n";
@@ -475,34 +555,47 @@ public:
                     {
                         cout << "[HETHAN]" << cur->mahang << "(" << cur->tenhang << ")-CO" << slhethan << "SP HAN <=" << nguonhethanngay << " NGAY\n";
                     }
-                    cur - cur->next;
+                    cur = cur->next;
                 }
             }
             nhom = nhom->next;
         }
     }
+
+
     bool hoantacphieugannhat()
     {
         giaodich gd;
+
         if (!lichsuundo.pop(gd))
             return false;
+
         mathang *mh = timmathang(gd.loaihang, gd.tenhang);
+
         if (mh != nullptr)
         {
             if (gd.loaigd == "NHAP")
             {
-                int datru = mh->dslohang.dequeuefifo(gd.soluong);
+                int datru = mh->dslohang.dequeueback(gd.soluong);
                 mh->tongtonkho -= datru;
             }
             else if (gd.loaigd == "XUAT")
             {
+                mh->dslohang.pushfront(
+                    gd.soluong,
+                    gd.hansudung
+                );
+
                 mh->tongtonkho += gd.soluong;
-                mh->dslohang.enqueue(gd.soluong, gd.hansudung);
             }
         }
+
         danhsachlichsu.popback();
+
         return true;
     }
+
+
     void intonkhotheonhom()
     {
         nhomloaihang *nhom = headloaihang;
@@ -521,29 +614,38 @@ public:
             nhom = nhom->next;
         }
     }
+
+
     void inSoDoDay(const string &tenkho, int day) const
     {
         int idxkho = laychisokho(tenkho);
+
         if (idxkho == -1)
         {
             cout << "Khong tim thay kho: " << tenkho << "\n";
             return;
         }
+
         if (day < 0 || day >= 10)
         {
             cout << "So day khong hop le (0 -> 9)!\n";
             return;
         }
 
-        cout << "\n=== SO DO VI TRI LUU TRU [" << tencackho[idxkho] << " - DAY " << day << "] ===\n";
-        for (int k = 0; k < 5; k++)
+        cout << "\n=== SO DO VI TRI LUU TRU ["
+            << tencackho[idxkho] << " - DAY " << day << "] ===\n";
+
+        for (int k = 0; k < 10; k++)
         {
             cout << "  Ke " << k << ": ";
+
             for (int t = 0; t < 5; t++)
             {
-                cout << "[T" << t << ": " << vitrikho[idxkho][day][k][t] << "] ";
-                cout << "\n";
+                cout << "[T" << t << ": "
+                    << vitrikho[idxkho][day][k][t] << "] ";
             }
+
+            cout << "\n";
         }
     }
 };
